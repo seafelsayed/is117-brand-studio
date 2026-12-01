@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Common Canvas group business build versions and test evidence."
+    />
+    <title>Group Business Build A/B — Common Canvas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="research.css" />
+    <script src="build-results.js" defer></script>
+  </head>
+  <body data-result-prefix="group-build">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="Common Canvas storefront home"
+        ><img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="Common Canvas logo"
+          width="190"
+          height="44"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="plan.html">T-shirt Plan</a>
+        <a class="nav-link" href="index.html">Shop</a
+        ><a class="nav-link" href="styleguide.html">Style guide</a
+        ><a class="nav-link" href="research.html">Research</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap research-record">
+      <p class="eyebrow">IS117-007 / GROUP-BUILD-001</p>
+      <h1>Group Business Build A/B</h1>
+      <p>
+        Common Canvas · Review 3 · Due December 8, 2026 at 8:30 a.m. Eastern
+      </p>
+      <p>
+        <a href="group-planner.html?layout=a">Try Layout A · Guided review</a> ·
+        <a href="group-planner.html?layout=b"
+          >Try Layout B · One-page planner</a
+        >
+      </p>
+      <p>
+        <a href="group-plan.html">Shared Plan</a> ·
+        <a href="research.html">Shared Research</a> ·
+        <a href="https://github.com/seafelsayed/is117-brand-studio"
+          >Repository</a
+        >
+        ·
+        <a
+          href="https://github.com/seafelsayed/is117-brand-studio/actions/workflows/check-and-publish.yml"
+          >Check and publish runs</a
+        >
+      </p>
+
+      <section id="comparison">
+        <h2>Same task in both layouts</h2>
+        <p>
+          A student chooses a size and quantity for a white T-shirt, optionally
+          adds a styling idea, checks the fictional estimate, saves a demo
+          outfit plan, and reopens it after reload. A has a separate review step
+          with an Edit choices action. B places an updating summary next to the
+          choices on desktop and below them on a phone. Both share the form
+          markup, artwork, fixed choices, price, validation and save logic.
+        </p>
+        <p>
+          <strong>Provisional launch recommendation:</strong> A. The explicit
+          review step gives students a clear moment to check size, quantity,
+          optional styling and total before saving. B takes fewer actions and
+          keeps the summary in the same flow. Both automate the same task
+          successfully when their released results appear below. An outside-team
+          preference and the team's final choice are pending.
+        </p>
+      </section>
+
+      <section id="checks">
+        <h2>Checks and reload evidence</h2>
+        <p>
+          The release tests run the same script against each layout. They check
+          a blank size and quantities 0, 6 and 1.5, keyboard focus after invalid
+          input, the $56.00 estimate for M × 2, and the $28.00 estimate after
+          editing to one tee. The three previews load, and the selected and
+          skipped styling choices both save at the same total. The browser
+          reload recovers the same details and reference. Clearing one group
+          plan preserves the other plan and the individual T-shirt demo data.
+          The release also scans accessibility and checks for horizontal
+          overflow at 375px and 1280px. Physical phone and outside-team tests
+          are pending.
+        </p>
+        <ul>
+          <li>
+            <strong>A:</strong>
+            <span id="result-a">See the workflow for the browser result.</span>
+          </li>
+          <li>
+            <strong>B:</strong>
+            <span id="result-b">See the workflow for the browser result.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="setup">
+        <h2>Setup and data</h2>
+        <p>
+          Clone the repository, run <code>npm ci</code> and
+          <code>npm run dev</code>, then open
+          <code>/group-planner.html?layout=a</code> or
+          <code>/group-planner.html?layout=b</code> at the printed address. Use
+          <code>npm run setup:browser</code> and <code>npm run check</code> to
+          reproduce the checks. The GitHub Pages workflow publishes the static
+          files together.
+        </p>
+        <p>
+          Saved plans stay in this browser under the group-only storage key.
+          Each saved entry stores a generated reference, size, quantity, styling
+          ID, unit price and total. Clear removes the selected record. Styling
+          images are fictional inspiration. The demo sends no requests or
+          personal data and makes no purchase, reservation or payment.
+        </p>
+      </section>
+
+      <section id="team">
+        <h2>Team work and cross-checks</h2>
+        <ul>
+          <li>
+            <a href="https://github.com/seafelsayed"
+              >Seaf Elsayed · @seafelsayed</a
+            >
+            coordinated the Build, recorded the reported review and confirmed
+            the team's roles and styling-preview decision. Per the Plan, Seaf
+            owns Layout A and should review Layout B and save/reopen behavior.
+          </li>
+          <li>
+            <a href="https://github.com/vvm3-IT">Varnit Monga · @vvm3-IT</a>
+            explained the customer task and proposed the styling previews, as
+            reported by Seaf. Per the Plan, Varnit owns Layout B and should
+            review Layout A and form validation.
+          </li>
+        </ul>
+        <p>
+          Codex implemented and integrated both layouts, generated the shared
+          styling artwork and wrote the automated checks. Each teammate's own
+          code, demo or independent cross-check still needs a link or
+          observation. The agreed roles do not establish completed work.
+        </p>
+      </section>
+
+      <section id="peer-review">
+        <h2>Feedback decision and outside-team request</h2>
+        <p>
+          The team implemented the visual previews requested in
+          <a href="https://github.com/seafelsayed/is117-brand-studio/issues/11"
+            >Plan feedback issue #11</a
+          >. Both layouts show the three preview illustrations with the same
+          descriptions and a Skip styling option. The automated checks verify
+          the artwork and the saved result with and without styling. Varnit's
+          retry is requested here and remains pending. Issue #11 remains open.
+        </p>
+        <p>
+          <strong>Outside-team task:</strong> Please try A and B without
+          coaching. Plan an outfit with a white tee in size M, quantity 2, and
+          the “Keep it easy” styling idea. Save it, reload, and find the same
+          reference and $56.00 in Saved plans. Report where you hesitated and
+          which layout you would choose.
+          <a
+            href="https://github.com/seafelsayed/is117-brand-studio/issues/new?title=Group%20Business%20Build%20A%2FB%20outside-team%20review"
+            >Post outside-team feedback on GitHub</a
+          >.
+        </p>
+        <p>
+          The request is published here. Delivery to a named outside-team
+          reviewer and their observations are pending. If waiting on a reviewer,
+          the assignment asks the team to contact Professor Williams.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

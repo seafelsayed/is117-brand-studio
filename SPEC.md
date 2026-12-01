@@ -280,3 +280,7 @@ AI assistance: Codex inspected the existing SPEC, storefront/server boundary and
 ## Plan — Group Business
 
 [Published Group Business Plan](https://seafelsayed.github.io/is117-brand-studio/group-plan.html) continues the [shared research](https://seafelsayed.github.io/is117-brand-studio/research.html) and [research issue #6](https://github.com/seafelsayed/is117-brand-studio/issues/6). It compares a guided review against an inline summary for creating and reopening a demo outfit plan. The approach is proposed. Seaf confirmed that both teammates agreed to the roles. Seaf reported Varnit’s Plan explanation and visual-preview suggestion in [issue #11](https://github.com/seafelsayed/is117-brand-studio/issues/11). Seaf confirmed the team will add small optional styling previews to both layouts during Build. The planned preview checks and reviewer follow-up are pending.
+
+## Build A/B — Group Business
+
+[Shared Group Build A/B record](https://seafelsayed.github.io/is117-brand-studio/group-build.html) links the guided and one-page outfit planners, setup, and automated save-and-reload results. The visual previews implement Plan feedback [#11](https://github.com/seafelsayed/is117-brand-studio/issues/11). The outside-team walkthrough, member demos and cross-checks, reviewer retry, and team launch choice are pending.

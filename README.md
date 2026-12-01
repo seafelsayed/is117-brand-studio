@@ -8,6 +8,8 @@
 
 **Group Business Plan:** [Published Plan](https://seafelsayed.github.io/is117-brand-studio/group-plan.html) compares two ways to create and reopen a demo outfit plan.
 
+**Group Business Build:** [Build A/B, live planner versions and checks](https://seafelsayed.github.io/is117-brand-studio/group-build.html).
+
 **T-shirt Plan:** [Published plan](https://seafelsayed.github.io/is117-brand-studio/plan.html) · [Plan in the existing SPEC](SPEC.md#plan--t-shirt-tshirt-plan-001). Two approaches and five stories plan simulated checkout and a working local SQLite backend. The later Build uses browser storage for the published checkpoint.
 
 **T-shirt Build:** [Build A/B, setup and evidence](https://seafelsayed.github.io/is117-brand-studio/build.html).

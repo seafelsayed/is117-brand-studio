@@ -1,8 +1,10 @@
 "use strict";
 
+const resultPrefix = document.body.dataset.resultPrefix ?? "build";
+
 for (const layout of ["a", "b"]) {
   const cell = document.getElementById(`result-${layout}`);
-  fetch(`build-${layout}-result.txt`)
+  fetch(`${resultPrefix}-${layout}-result.txt`)
     .then((response) => {
       if (!response.ok) throw new Error("Build result unavailable");
       return response.text();

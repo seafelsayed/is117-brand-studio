@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Create and reopen a fictional Common Canvas outfit plan."
+    />
+    <title>Outfit planner — Common Canvas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="group-planner.css" />
+    <script src="group-planner.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand-link" href="index.html"
+        ><img
+          src="assets/wordmark.svg"
+          alt="Common Canvas home"
+          width="190"
+          height="44"
+      /></a>
+      <nav class="main-nav" aria-label="Planner navigation">
+        <a href="group-build.html">Build A/B</a>
+        <a id="other-layout" href="?layout=b">Try Layout B</a>
+        <a href="#saved-plans">Saved plans</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap planner" tabindex="-1">
+      <div class="planner-intro">
+        <div>
+          <p id="layout-label" class="eyebrow">Layout A · Guided review</p>
+          <h1>Plan your outfit.</h1>
+          <p>
+            Your style. Your pace. Start with a white tee and add a styling idea
+            if you like.
+          </p>
+          <p class="planner-price">
+            <strong id="unit-price" data-cents="2800">$28.00</strong> per white
+            tee · Fictional demo price
+          </p>
+          <p class="field-help">
+            Demo only. No purchase, reservation, payment or personal
+            information.
+          </p>
+        </div>
+        <img
+          src="assets/white-shirt.svg"
+          alt="Plain white T-shirt"
+          width="160"
+          height="176"
+        />
+      </div>
+      <noscript
+        ><p>Enable JavaScript to use the demo outfit planner.</p></noscript
+      >
+      <form id="outfit-form" novalidate hidden>
+        <div id="selection-panel" class="planner-panel">
+          <h2 id="selection-title" tabindex="-1">Choose your tee</h2>
+          <div class="planner-fields">
+            <div>
+              <label for="shirt-size">Shirt size</label>
+              <select
+                id="shirt-size"
+                name="size"
+                required
+                aria-describedby="size-error"
+              >
+                <option value="">Choose a size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+              <p id="size-error" class="field-error" role="alert" hidden>
+                Choose a demo shirt size.
+              </p>
+            </div>
+            <div>
+              <label for="shirt-quantity">Quantity (1–5)</label>
+              <input
+                id="shirt-quantity"
+                name="quantity"
+                type="number"
+                min="1"
+                max="5"
+                step="1"
+                value="1"
+                required
+                aria-describedby="quantity-error"
+              />
+              <p id="quantity-error" class="field-error" role="alert" hidden>
+                Enter a whole number from 1 to 5.
+              </p>
+            </div>
+          </div>
+          <fieldset class="planner-styles">
+            <legend>Styling idea (optional)</legend>
+            <p class="field-help">
+              No dress code. Make it yours. These are illustrations for
+              inspiration.
+            </p>
+            <div class="planner-cards">
+              <label class="planner-card">
+                <input type="radio" name="styling" value="easy" />
+                <span
+                  class="planner-preview planner-preview-easy"
+                  aria-hidden="true"
+                ></span>
+                <strong>Keep it easy</strong>
+                <span>Blue jeans and ivory sneakers.</span>
+              </label>
+              <label class="planner-card">
+                <input type="radio" name="styling" value="layer" />
+                <span
+                  class="planner-preview planner-preview-layer"
+                  aria-hidden="true"
+                ></span>
+                <strong>Leave it open</strong>
+                <span>An open green overshirt.</span>
+              </label>
+              <label class="planner-card">
+                <input type="radio" name="styling" value="extra" />
+                <span
+                  class="planner-preview planner-preview-extra"
+                  aria-hidden="true"
+                ></span>
+                <strong>A little bit of you</strong>
+                <span>An orange cap and canvas tote.</span>
+              </label>
+            </div>
+            <label class="planner-none"
+              ><input type="radio" name="styling" value="" checked /> Skip
+              styling</label
+            >
+          </fieldset>
+          <button id="review-plan" type="button" class="button button-primary">
+            Review outfit plan
+          </button>
+        </div>
+        <div id="summary-panel" class="planner-panel" hidden>
+          <h2 id="summary-title" tabindex="-1">Review your outfit plan</h2>
+          <dl class="planner-summary">
+            <div>
+              <dt>Size</dt>
+              <dd id="summary-size">Choose a size</dd>
+            </div>
+            <div>
+              <dt>Quantity</dt>
+              <dd id="summary-quantity">1</dd>
+            </div>
+            <div>
+              <dt>Styling</dt>
+              <dd id="summary-style">None</dd>
+            </div>
+            <div>
+              <dt>Estimated demo total</dt>
+              <dd id="summary-total">$28.00</dd>
+            </div>
+          </dl>
+          <div class="planner-actions">
+            <button
+              id="edit-plan"
+              type="button"
+              class="button button-secondary"
+            >
+              Edit choices
+            </button>
+            <button type="submit" class="button button-primary">
+              Save outfit plan
+            </button>
+          </div>
+          <p id="save-error" class="field-error" role="alert" hidden></p>
+        </div>
+      </form>
+      <section
+        id="confirmation"
+        class="planner-panel planner-confirmation"
+        aria-labelledby="confirmation-title"
+        hidden
+      >
+        <h2 id="confirmation-title" tabindex="-1">Outfit plan saved</h2>
+        <p id="confirmation-details"></p>
+        <p>
+          <a id="saved-plan-link" href="#saved-plans">Open this saved plan</a>
+        </p>
+      </section>
+      <section
+        id="saved-plans"
+        class="planner-panel"
+        aria-labelledby="saved-title"
+      >
+        <h2 id="saved-title" tabindex="-1">Saved plans</h2>
+        <p class="field-help">
+          Plans are stored in this browser. Remove individual demo plans when
+          you’re done.
+        </p>
+        <p id="saved-status" role="status">No saved outfit plans yet.</p>
+        <ul id="saved-list" class="planner-saved"></ul>
+      </section>
+    </main>
+  </body>
+</html>
