@@ -84,7 +84,19 @@ for (const layout of ["a", "b"]) {
     const reference = receipt.match(/CC-[AB]-[\dA-F]+-[\dA-F]+/)[0];
     expect(receipt).toContain("$56.00");
     await expect(place).toBeDisabled();
+    const receiptLink = page.getByRole("link", {
+      name: "View this order in history",
+    });
+    await expect(receiptLink).toHaveAttribute("href", `#order-${reference}`);
+    await receiptLink.press("Enter");
+    await expect(page).toHaveURL((url) => url.hash === `#order-${reference}`);
+    await expect(page.locator(`#order-${reference}`)).toContainText("$56.00");
     await page.reload();
+    await expect(page.locator(`#order-${reference}`)).toBeVisible();
+    await page
+      .getByRole("link", { name: "Order history", exact: true })
+      .click();
+    await expect(page).toHaveURL((url) => url.hash === "#order-history");
     const history = page.locator("#history-list li");
     await expect(history).toHaveCount(1);
     await expect(history).toContainText(

@@ -272,3 +272,7 @@ AI assistance: Codex inspected the existing SPEC, storefront/server boundary and
 ## Build A/B — T-shirt
 
 [Published Build A/B record](https://seafelsayed.github.io/is117-brand-studio/build.html) links both checkout versions, shared code/setup, browser checks and the classmate request. A adds an explicit review step; B places review and checkout below the bag. The December 3 checkpoint uses browser storage in the same browser after reloading. The earlier local SQLite restart scenario is deferred. See Plan issue [#8](https://github.com/seafelsayed/is117-brand-studio/issues/8). Seaf chose Layout A for launch. The independent classmate walkthrough is pending.
+
+## Improve — T-shirt
+
+[Published Improve record](https://seafelsayed.github.io/is117-brand-studio/improve.html) tracks the Layout A launch choice, the saved-order link, test evidence, and the review request. [Issue #9](https://github.com/seafelsayed/is117-brand-studio/issues/9) records general feedback reported by Seaf. The receipt link change comes from an audit of the shopper flow. A task-by-task classmate walkthrough and retry remain pending.

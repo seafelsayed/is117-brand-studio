@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Improve — Common Canvas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="checkout.css" />
+    <script src="build-results.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand-link" href="index.html"
+        ><img
+          src="assets/wordmark.svg"
+          alt="Common Canvas home"
+          width="190"
+          height="44"
+      /></a>
+      <nav class="main-nav" aria-label="Project record">
+        <a class="nav-link" href="plan.html">T-shirt Plan</a>
+        <a class="nav-link" href="research.html">Research</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap checkout-record">
+      <h1>Improve</h1>
+      <p>Common Canvas · IS117-007 · Seaf Elsayed · December 1, 2026</p>
+      <p>
+        <a class="button button-primary" href="index.html?layout=a"
+          >Try A · Guided checkout</a
+        >
+        <a class="button button-primary" href="index.html?layout=b"
+          >Try B · One-page checkout</a
+        >
+      </p>
+      <p>
+        <a href="https://github.com/seafelsayed/is117-brand-studio"
+          >Repository</a
+        >
+        ·
+        <a
+          href="https://github.com/seafelsayed/is117-brand-studio/blob/main/SPEC.md#improve--t-shirt"
+          >Existing project record</a
+        >
+        ·
+        <a
+          href="https://github.com/seafelsayed/is117-brand-studio/actions/workflows/check-and-publish.yml"
+          >Check and publish runs</a
+        >
+      </p>
+
+      <p>
+        <a href="build.html">Build A/B record</a> ·
+        <a href="https://github.com/seafelsayed/is117-brand-studio/issues/9"
+          >Build feedback issue #9</a
+        >
+      </p>
+
+      <h2>Launch choice and review</h2>
+      <p>
+        Seaf chose <strong>Layout A</strong> because it gives shoppers a
+        separate review step before placing a demo order. Seaf reported that
+        Varnit Monga liked the Build and found it organized. Issue #9 was open
+        with no comments when checked. The feedback offered no specific obstacle
+        to fix, so the Improve change came from a separate checkout audit.
+      </p>
+
+      <h2>Change made</h2>
+      <p>
+        Before, the receipt showed a reference and total while the general Order
+        history shortcut was at the top of the page. Now the receipt includes
+        <strong>View this order in history</strong>, which jumps directly to the
+        matching saved entry. The general history link is still available after
+        reload, and both layouts share the same receipt behavior.
+      </p>
+
+      <h2>Checks</h2>
+      <p>
+        The Chrome release tests use the same task in both versions. They check
+        invalid size and quantity, editing and clearing the bag, rejection of an
+        invalid demo email, and successful checkout with size M, quantity 2 and
+        demo@example.test. They activate the receipt link with Enter, check the
+        matching history entry, reload the same browser and recover the
+        reference and $56.00. Phone-width and desktop overflow, accessibility
+        and project record links are also checked. The earlier SQLite scenario
+        stays deferred for the browser-storage build.
+      </p>
+      <ul>
+        <li>
+          <strong>A:</strong>
+          <span id="result-a">See the workflow for the test result.</span>
+        </li>
+        <li>
+          <strong>B:</strong>
+          <span id="result-b">See the workflow for the test result.</span>
+        </li>
+      </ul>
+
+      <h2 id="classmate-review">Classmate walkthrough and retry</h2>
+      <p>
+        Open Layout A without coaching. Explain the offer, choose size M and
+        quantity 2, place a demo order with demo@example.test, save the
+        reference and total, then reload and find both. Report where you
+        hesitated or could not continue. Repeat the same task after any change
+        prompted by the review. Seaf and the reviewer should swap roles during
+        class.
+      </p>
+      <p>
+        <strong>Pending:</strong> the classmate walkthrough, any specific peer
+        finding, and a retry after a peer-driven fix. This request is published
+        here. If waiting on a reviewer, the assignment asks Seaf to contact
+        Professor Williams.
+        <a
+          href="https://github.com/seafelsayed/is117-brand-studio/issues/new?title=T-shirt%20Improve%20walkthrough"
+          >Post a walkthrough observation on GitHub</a
+        >.
+      </p>
+    </main>
+  </body>
+</html>

@@ -14,6 +14,7 @@
   const place = find("place-order");
   const error = find("checkout-error");
   const confirmation = find("order-confirmation");
+  const savedOrderLink = find("saved-order-link");
   const sizes = [...product.querySelectorAll('input[name="size"]')];
   const unitCents = Number(find("unit-price").dataset.cents);
   const money = new Intl.NumberFormat("en-US", {
@@ -50,6 +51,8 @@
     list.replaceChildren(
       ...[...orders].reverse().map((order) => {
         const row = document.createElement("li");
+        row.id = `order-${order.reference}`;
+        row.tabIndex = -1;
         row.textContent = `${order.reference} · ${describe(order)}`;
         return row;
       }),
@@ -131,6 +134,7 @@
     selection = { size: size.value, count, cents: unitCents * count };
     reviewing = layout === "b";
     confirmation.hidden = true;
+    savedOrderLink.hidden = true;
     showError("");
     find("product-feedback").textContent =
       `Demo bag updated: size ${size.value}, quantity ${count}.`;
@@ -193,6 +197,8 @@
     renderHistory();
     confirmation.textContent = `Demo order saved · ${order.reference} · ${total(order.cents)}`;
     confirmation.hidden = false;
+    savedOrderLink.href = `#order-${order.reference}`;
+    savedOrderLink.hidden = false;
     confirmation.focus();
   });
 })();
