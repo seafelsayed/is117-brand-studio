@@ -10,7 +10,9 @@
     <title>Common Canvas — Your style. Your pace.</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="checkout.css" />
     <script src="shop.js" defer></script>
+    <script src="checkout.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -33,6 +35,7 @@
           height="44"
       /></a>
       <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="build.html">Build A/B</a>
         <a class="nav-link" href="plan.html">T-shirt Plan</a>
         <a class="nav-link" href="research.html">Research</a>
         <a class="nav-link" href="index.html" aria-current="page">Shop</a>
@@ -47,6 +50,11 @@
     </header>
 
     <main id="main">
+      <div id="checkout-mode" class="wrap checkout-mode" hidden>
+        <strong id="layout-name"></strong>
+        <a id="switch-layout" href="?layout=b">Try the other layout</a>
+        <a href="#order-history">Order history</a>
+      </div>
       <section class="product-section wrap" aria-labelledby="product-title">
         <div class="product-visual">
           <div class="visual-label">
@@ -81,7 +89,10 @@
             to fit in.
           </p>
           <div class="price-row">
-            <p class="price">$28 <span>USD</span></p>
+            <p class="price">
+              <strong id="unit-price" data-cents="2800">$28</strong>
+              <span>USD</span>
+            </p>
             <span class="micro-label">Fictional demo price</span>
           </div>
           <form id="product-form" class="product-form" novalidate>
@@ -116,6 +127,22 @@
                 Choose a size before adding the shirt to your demo bag.
               </p>
             </fieldset>
+            <div id="quantity-control" class="checkout-field" hidden>
+              <label for="quantity">Quantity (1–10)</label>
+              <input
+                id="quantity"
+                name="quantity"
+                type="number"
+                min="1"
+                max="10"
+                step="1"
+                value="1"
+                aria-describedby="quantity-error"
+              />
+              <p id="quantity-error" class="field-error" role="alert" hidden>
+                Enter a whole quantity from 1 to 10.
+              </p>
+            </div>
             <button class="button button-primary add-button" type="submit">
               Add to demo bag <span aria-hidden="true">↗</span>
             </button>
@@ -127,7 +154,7 @@
             aria-live="polite"
             aria-atomic="true"
           ></p>
-          <p class="demo-disclaimer">
+          <p id="legacy-disclaimer" class="demo-disclaimer">
             A classroom interaction, using fictional product data. No order,
             payment, or personal information is collected.
           </p>
@@ -168,13 +195,82 @@
             Your demo bag is empty. Choose a size to try it.
           </p>
           <ul id="bag-items" class="bag-items"></ul>
+          <p id="bag-total" hidden></p>
+          <button
+            id="open-review"
+            class="button button-primary"
+            type="button"
+            hidden
+          >
+            Review demo order
+          </button>
           <button id="clear-bag" class="text-button" type="button" disabled>
             Empty demo bag
           </button>
-          <p class="field-help">
+          <p id="legacy-bag-help" class="field-help">
             The bag resets when this page reloads. There is no checkout.
           </p>
         </div>
+      </section>
+
+      <section
+        id="order-review"
+        class="wrap checkout-panel"
+        aria-labelledby="review-title"
+        hidden
+      >
+        <h2 id="review-title" tabindex="-1">Review your demo order</h2>
+        <p id="review-summary"></p>
+        <button class="text-button" id="edit-order" type="button">
+          Back to edit selection
+        </button>
+        <form id="checkout-form" novalidate>
+          <p>
+            Fictional purchase. No payment or fulfillment. Completed demo orders
+            stay in this browser.
+          </p>
+          <div class="checkout-field">
+            <label for="demo-email">Fake demo email</label>
+            <input
+              id="demo-email"
+              type="email"
+              placeholder="demo@example.test"
+              aria-describedby="demo-email-help"
+              autocomplete="off"
+            />
+            <p id="demo-email-help" class="field-help">
+              Use an example.test address, such as demo@example.test. The
+              address is discarded.
+            </p>
+          </div>
+          <p id="checkout-error" class="field-error" role="alert" hidden></p>
+          <button
+            class="button button-primary"
+            type="submit"
+            id="place-order"
+            disabled
+          >
+            Place demo order
+          </button>
+        </form>
+        <p
+          id="order-confirmation"
+          class="checkout-confirmation"
+          tabindex="-1"
+          role="status"
+          hidden
+        ></p>
+      </section>
+
+      <section
+        id="order-history"
+        class="wrap checkout-panel"
+        aria-labelledby="history-title"
+        hidden
+      >
+        <h2 id="history-title">Order history</h2>
+        <p id="history-status" role="status"></p>
+        <ul id="history-list"></ul>
       </section>
 
       <section

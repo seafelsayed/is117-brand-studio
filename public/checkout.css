@@ -1,0 +1,57 @@
+.checkout-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  margin-block: 1rem;
+  align-items: center;
+}
+
+.checkout-mode[hidden],
+.checkout-field[hidden],
+.checkout-panel[hidden] {
+  display: none;
+}
+
+.checkout-panel {
+  padding-block: 2rem;
+  border-top: 1px solid currentcolor;
+}
+
+.checkout-panel form,
+.checkout-field {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  margin-block: 1rem;
+}
+
+.checkout-field input {
+  max-width: 100%;
+  padding: 0.55rem;
+  border: 1px solid currentcolor;
+  border-radius: 0.4rem;
+  font: inherit;
+}
+
+.checkout-confirmation,
+#history-list {
+  overflow-wrap: anywhere;
+}
+
+.checkout-record {
+  padding-block: 2rem 4rem;
+  max-width: 52rem;
+}
+
+.checkout-record h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+}
+
+.checkout-record h2 {
+  margin-block-start: 2rem;
+}
+
+.checkout-record p,
+.checkout-record ul {
+  margin-block: 0.9rem;
+}

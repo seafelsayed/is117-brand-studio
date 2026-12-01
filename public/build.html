@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build A/B — Common Canvas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="checkout.css" />
+    <script src="build-results.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand-link" href="index.html"
+        ><img
+          src="assets/wordmark.svg"
+          alt="Common Canvas home"
+          width="190"
+          height="44"
+      /></a>
+      <nav class="main-nav" aria-label="Project record">
+        <a class="nav-link" href="plan.html">T-shirt Plan</a>
+        <a class="nav-link" href="research.html">Research</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap checkout-record">
+      <h1>Build A/B</h1>
+      <p>Common Canvas · IS117-007 · Seaf Elsayed · December 1, 2026</p>
+      <p>
+        <a class="button button-primary" href="index.html?layout=a"
+          >Try A · Guided checkout</a
+        >
+        <a class="button button-primary" href="index.html?layout=b"
+          >Try B · One-page checkout</a
+        >
+      </p>
+      <p>
+        <a href="https://github.com/seafelsayed/is117-brand-studio"
+          >Repository</a
+        >
+        ·
+        <a
+          href="https://github.com/seafelsayed/is117-brand-studio/blob/main/SPEC.md#build-ab--t-shirt"
+          >Existing project record</a
+        >
+        ·
+        <a
+          href="https://github.com/seafelsayed/is117-brand-studio/actions/workflows/check-and-publish.yml"
+          >Check and publish runs</a
+        >
+      </p>
+
+      <h2>What changed</h2>
+      <p>
+        Both versions use the same shirt, sizes, styling ideas, $28 price,
+        quantity limits, checkout code and order history. A opens a separate
+        review step from the bag. B puts the review and checkout directly below
+        the bag on the same page. Both allow edits before confirmation.
+      </p>
+
+      <h2>Same purchase in A and B</h2>
+      <p>
+        The release workflow runs the same Chrome checks and publishes these
+        browser results beside the checked storefront. The test starts with an
+        empty history in each layout.
+      </p>
+      <ul>
+        <li>
+          <strong>A:</strong>
+          <span id="result-a"
+            >See the GitHub workflow runs for the browser result.</span
+          >
+        </li>
+        <li>
+          <strong>B:</strong>
+          <span id="result-b"
+            >See the GitHub workflow runs for the browser result.</span
+          >
+        </li>
+      </ul>
+      <p>
+        The check tries no size, quantities 0, 11 and 1.5, and an invalid email.
+        Valid M × 2 costs $56.00. Editing to L × 1 shows $28.00. Emptying the
+        bag disables checkout. Finally M × 2 with demo@example.test creates one
+        order. The test checks that reference and $56.00 in history after
+        reloading the same browser. It also checks that the fake email was not
+        saved, scans the checkout for accessibility issues, and checks overflow
+        at 375px and 1280px.
+      </p>
+
+      <h2>Provisional launch choice</h2>
+      <p>
+        AI recommendation: launch A. The explicit review action gives the
+        shopper a clear pause to check the size, quantity and total. B removes
+        that action and may be quicker for someone who already knows their size.
+        The automated checks cover behavior. Classmate hesitation, preference
+        and Seaf’s final choice are pending.
+      </p>
+
+      <h2>Setup and storage</h2>
+      <p>
+        Clone the repository, run <code>npm ci</code> and
+        <code>npm run dev</code>, then open <code>/?layout=a</code> or
+        <code>/?layout=b</code> at the printed address. Run
+        <code>npm run setup:browser</code> and <code>npm run check</code> for
+        the full test suite. The original storefront remains available without
+        the layout parameter.
+      </p>
+      <p>
+        GitHub Pages saves the confirmed demo order and total in browser storage
+        for this site. A and B can see the same history in one browser. The
+        unconfirmed bag resets, and clearing the site’s storage removes saved
+        orders. The local SQLite restart demonstration from the earlier Plan is
+        deferred for this browser-storage checkpoint. The checkout takes no
+        payments and sends no email.
+      </p>
+
+      <h2 id="classmate-review">Classmate review</h2>
+      <p>
+        Please try both versions without coaching. Buy the white tee in size M,
+        quantity 2, using demo@example.test. Copy the reference and total,
+        reload, and find both in history. Repeat in the other layout. Report
+        where you hesitated and which layout you’d launch.
+        <a
+          href="https://github.com/seafelsayed/is117-brand-studio/issues/new?title=T-shirt%20Build%20A%2FB%20feedback"
+          >Post feedback on GitHub</a
+        >.
+      </p>
+      <p>
+        The existing
+        <a href="https://github.com/seafelsayed/is117-brand-studio/issues/8"
+          >Plan request (#8)</a
+        >
+        is open. Its comments were empty when checked December 1. This Build
+        request is posted here. Named delivery, results and any feedback-driven
+        retry are pending. If waiting on a reviewer, contact Professor Williams.
+      </p>
+
+      <h2>AI assistance</h2>
+      <p>
+        Codex implemented the two flows, automated the comparison and documented
+        the results. It carried forward the existing product, branding and plan.
+        No classmate findings or student launch decision are claimed.
+      </p>
+    </main>
+  </body>
+</html>

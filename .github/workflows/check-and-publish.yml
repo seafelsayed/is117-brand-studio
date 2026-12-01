@@ -11,7 +11,10 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    env:
+      BRAND_STUDIO_BROWSER: chrome
+      BRAND_STUDIO_EVIDENCE: public
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -19,8 +22,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
       - run: npm run check
+      - uses: actions/upload-artifact@v6
+        with:
+          name: checked-site
+          path: public
 
   pages-status:
     needs: check
@@ -58,7 +64,10 @@ jobs:
       group: pages
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: checked-site
+          path: public
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

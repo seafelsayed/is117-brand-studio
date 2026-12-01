@@ -1,6 +1,8 @@
 "use strict";
 
 (() => {
+  if (["a", "b"].includes(new URLSearchParams(location.search).get("layout")))
+    return;
   const form = document.querySelector("#product-form");
   if (!form) return;
 
