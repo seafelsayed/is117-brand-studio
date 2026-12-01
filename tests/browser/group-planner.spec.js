@@ -22,7 +22,7 @@ for (const layout of ["a", "b"]) {
     await page.keyboard.press("Enter");
     await expect(page.locator("#main")).toBeFocused();
     const size = page.getByLabel("Shirt size");
-    const quantity = page.getByLabel(/quantity \(1/);
+    const quantity = page.getByRole("spinbutton", { name: /quantity/i });
     const review = page.getByRole("button", { name: "Review outfit plan" });
     const save = page.getByRole("button", { name: "Save outfit plan" });
     const confirm = layout === "a" ? review : save;

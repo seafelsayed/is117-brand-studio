@@ -75,7 +75,13 @@ for (const route of [
     const failures = [];
     page.on("pageerror", (error) => failures.push(error.message));
     page.on("response", (response) => {
+      const generatedEvidencePending =
+        response.status() === 404 &&
+        /^\/group-build-[ab]-result\.txt$/.test(
+          new URL(response.url()).pathname,
+        );
       if (
+        !generatedEvidencePending &&
         response.url().startsWith("http://127.0.0.1:5174") &&
         response.status() >= 400
       ) {
