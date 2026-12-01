@@ -63,6 +63,7 @@ for (const route of [
   "/styleguide.html",
   "/studio.html",
   "/research.html",
+  "/group-plan.html",
   "/plan.html",
   "/improve.html",
 ]) {

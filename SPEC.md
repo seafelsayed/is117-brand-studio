@@ -276,3 +276,7 @@ AI assistance: Codex inspected the existing SPEC, storefront/server boundary and
 ## Improve — T-shirt
 
 [Published Improve record](https://seafelsayed.github.io/is117-brand-studio/improve.html) tracks the Layout A launch choice, the saved-order link, test evidence, and the review request. [Issue #9](https://github.com/seafelsayed/is117-brand-studio/issues/9) records general feedback reported by Seaf. The receipt link change comes from an audit of the shopper flow. A task-by-task classmate walkthrough and retry remain pending.
+
+## Plan — Group Business
+
+[Published Group Business Plan](https://seafelsayed.github.io/is117-brand-studio/group-plan.html) continues the [shared research](https://seafelsayed.github.io/is117-brand-studio/research.html) and [research issue #6](https://github.com/seafelsayed/is117-brand-studio/issues/6). It compares a guided review against an inline summary for creating and reopening a demo outfit plan. The team’s approach and roles are proposed. The Plan walkthrough and checks are pending.

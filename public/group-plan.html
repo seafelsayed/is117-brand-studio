@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Common Canvas group business plan for two ways to create and reopen a demo outfit plan."
+    />
+    <title>Group Business Plan — Common Canvas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="research.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="Common Canvas storefront home"
+        ><img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="Common Canvas logo"
+          width="190"
+          height="44"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="plan.html">T-shirt Plan</a>
+        <a class="nav-link" href="index.html">Shop</a
+        ><a class="nav-link" href="styleguide.html">Style guide</a
+        ><a class="nav-link" href="research.html">Research</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap research-record">
+      <p class="eyebrow">IS117-007 / GROUP-PLAN-001</p>
+      <h1>Group Business Plan</h1>
+      <p>
+        Common Canvas · Review 2 · Due December 8, 2026 at 8:30 a.m. Eastern
+      </p>
+      <p>
+        <a href="research.html">Shared research</a> ·
+        <a href="index.html">Current Brand Studio storefront</a> ·
+        <a href="styleguide.html">Live style guide</a> ·
+        <a href="https://github.com/seafelsayed/is117-brand-studio"
+          >Shared project repository</a
+        >. The storefront is the starting prototype. The outfit planner is
+        proposed.
+      </p>
+
+      <section id="customer">
+        <h2>Customer, goal and finish</h2>
+        <p>
+          A college student getting dressed for class wants a plain white tee
+          and a flexible starting point for an outfit. The proposed task is to
+          create a demo outfit plan. The student chooses a tee size and
+          quantity, optionally picks a styling idea, and saves the plan. The
+          confirmation shows a local reference, the chosen size and quantity,
+          the selected idea or “None,” and the estimated demo total at $28 per
+          tee. “Saved plans” opens the same record after a reload. No purchase
+          or reservation is made.
+        </p>
+        <ul>
+          <li>
+            <a href="research.html#finding-1">F1</a> supports offering useful
+            examples. Reuse the three existing styling ideas and let the student
+            skip them. Story 1 checks whether that choice is clear.
+          </li>
+          <li>
+            <a href="research.html#finding-2">F2</a> suggests showing the
+            information a shopper needs to decide. Show white, four demo sizes,
+            quantity and fictional price. Leave fit, fabric and certification
+            claims out. Stories 1–3 check the facts and the total.
+          </li>
+          <li>
+            <a href="research.html#finding-3">F3</a> identified a provenance-led
+            alternative. Common Canvas has no comparable evidence, so the plan
+            keeps the existing style-without-pressure promise. The student
+            persona remains a hypothesis.
+          </li>
+        </ul>
+      </section>
+
+      <section id="approaches">
+        <h2>Two ways to complete the same task</h2>
+        <h3>A · Guided selection and review</h3>
+        <p>
+          Choose tee details and any styling idea → open a review step → check
+          or edit selections → save → confirmation and Saved plans. Use semantic
+          HTML form controls, the existing CSS, and a small JavaScript step
+          controller that preserves choices and moves focus to each step
+          heading. A separate review gives the student a clear place to catch
+          mistakes. The extra action may slow a student who already knows what
+          they want.
+        </p>
+        <h3>B · One-page planner</h3>
+        <p>
+          Choose the same options → inspect the summary beside the form on
+          desktop or immediately below it on a phone → save → confirmation and
+          Saved plans. Use the same HTML controls and JavaScript validation,
+          with CSS Grid for the desktop layout and an inline summary that
+          updates as inputs change. The summary stays visible within the flow.
+          On a phone, the longer page may make the final action harder to spot.
+        </p>
+        <p>
+          <strong>Provisional recommendation:</strong> build A first because its
+          review step makes the selection and total easy to verify. Build B with
+          the same product data, form fields, validation, price and save
+          routine. Compare them by running the same task cold. Confirm or revise
+          the recommendation with the team after review.
+        </p>
+        <p>
+          <strong>Scope:</strong> one tee, four demo sizes, quantity 1–5, three
+          optional existing styling ideas, review, local save, and reopening or
+          clearing a saved plan. Defer fit recommendations until measurements
+          exist. Accounts, payments, inventory, delivery and server
+          synchronization are outside this prototype.
+        </p>
+      </section>
+
+      <section id="stories">
+        <h2>Five user stories and planned acceptance checks</h2>
+        <p>
+          Run these same checks on A and B during Build. Results are pending.
+        </p>
+        <ol>
+          <li>
+            <strong>Understand the offer.</strong> As a student dressing for
+            class, I want to see what I can save and whether styling is
+            optional. Open either layout, locate the price and skip styling.
+            Expect a white demo tee at $28 and the same path forward with no
+            styling selected.
+          </li>
+          <li>
+            <strong>Correct an invalid selection.</strong> As a shopper, I want
+            to know how to recover from a mistake. Attempt to continue with no
+            size, then try quantities 0 and 6. Expect a specific message near
+            the field, focus on the first invalid input, intact valid choices,
+            and no saved plan.
+          </li>
+          <li>
+            <strong>Review and edit the estimate.</strong> As a shopper, I want
+            to catch mistakes before saving. Choose M × 2 and “Keep it easy,”
+            review the summary, then change quantity to 1. Expect $56.00 first
+            and $28.00 after editing, with size and styling unchanged. No
+            reference appears until saving succeeds.
+          </li>
+          <li>
+            <strong>Save and reopen the same plan.</strong> As a returning
+            shopper, I want to recover my choices. Save M × 2 at $56.00, note
+            its reference, reload in the same browser, and open Saved plans.
+            Expect the same reference, size, quantity, style selection and
+            total. Clear that plan and reload again. Expect it to be gone while
+            any individual T-shirt demo orders remain untouched.
+          </li>
+          <li>
+            <strong>Complete the task on a phone or by keyboard.</strong> As a
+            keyboard or phone user, I want to select, review, save and reopen a
+            plan without getting stuck. At 375px and 1280px use Tab, Shift+Tab,
+            arrow keys and Enter through the full flow. Expect visible focus,
+            labeled controls, a readable confirmation and no horizontal page
+            overflow. On a physical phone, verify the same actions by touch when
+            available.
+          </li>
+        </ol>
+      </section>
+
+      <section id="tools">
+        <h2>Prototype, storage, privacy and measurement</h2>
+        <p>
+          Use the existing static HTML, CSS, JavaScript, logo and shirt image in
+          this repository. Publish both clickable versions with the existing
+          GitHub Pages workflow. Run <code>npm ci</code> and
+          <code>npm run dev</code> for local preview, then use the existing
+          Playwright checks for keyboard, viewport and persistence verification.
+          Each layout shares one validation and save module. Layout A alone
+          needs explicit step or focus state. Layout B needs an inline summary
+          update and responsive panel placement.
+        </p>
+        <p>
+          On successful save, JavaScript will serialize a versioned JSON record
+          under <code>common-canvas-group-plans-v1</code>. It will store a
+          generated demo reference, size, integer quantity, optional styling
+          idea ID, unit price and total in cents. Saved plans reads and
+          validates that record on load. An unavailable store should show an
+          error and preserve the current selections. Clear removes the selected
+          group plan only. Browser storage belongs to the site origin and does
+          not sync across devices.
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+            >MDN storage reference</a
+          >.
+        </p>
+        <p>
+          Protect privacy through fixed-choice controls. Ask for no name, email,
+          address, free-text notes or payment information. Send no planner data
+          or analytics events over the network. Label all totals fictional and
+          provide a clear way to delete demo plans on shared devices.
+        </p>
+        <p>
+          <strong>One planned measure:</strong> unassisted completion of
+          save-and-reopen. The observer will record pass or fail and the first
+          hesitation in a local checklist, without collecting names or
+          identifiers. A pass requires the participant to reopen the matching
+          reference and total after reload. Alternate which layout goes first
+          across participants when possible. No measurement has been collected.
+        </p>
+      </section>
+
+      <section id="brand">
+        <h2>Brand and honest persuasion</h2>
+        <p>
+          Keep the Common Canvas Everyperson voice, “Your style. Your pace.”,
+          rounded forms, cream and dark green, warm accents, Georgia headings
+          and Arial body type. Use “No dress code. Make it yours.” to welcome
+          visitors through liking. Give the three styling ideas freely through
+          reciprocity and make every idea optional. Keep the demo price visible
+          and avoid urgency, scarcity, testimonials, unsupported product claims
+          or promises of real fulfillment.
+        </p>
+      </section>
+
+      <section id="team">
+        <h2>Team contributions and proposed ownership</h2>
+        <p>
+          <a href="https://github.com/seafelsayed"
+            >Seaf Elsayed · @seafelsayed</a
+          >
+          supplied the teammate’s name and authorized the proposed business
+          concept in the shared research.
+          <a href="https://github.com/vvm3-IT">Varnit Monga · @vvm3-IT</a> was
+          reported by Seaf to have reviewed a source-to-decision connection
+          during Research and recommended no changes. GitHub associates his
+          account with the commit containing
+          <a
+            href="https://github.com/seafelsayed/archetype_design_persuausion-group-/commit/52852df3fce44de13fbf335e6631ddf15d3c3588"
+            >his named member page in the earlier class project</a
+          >. Build assignments and cross-review are proposed until both
+          teammates confirm them.
+        </p>
+        <section
+          class="table-scroll"
+          tabindex="0"
+          aria-label="Proposed owner and reviewer assignments"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Reviewer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Design A and guided review copy</th>
+                <td>Seaf</td>
+                <td>Varnit</td>
+              </tr>
+              <tr>
+                <th scope="row">Design B and compact summary</th>
+                <td>Varnit</td>
+                <td>Seaf</td>
+              </tr>
+              <tr>
+                <th scope="row">Code A and shared form validation</th>
+                <td>Seaf</td>
+                <td>Varnit</td>
+              </tr>
+              <tr>
+                <th scope="row">Code B and shared save/reopen logic</th>
+                <td>Varnit</td>
+                <td>Seaf</td>
+              </tr>
+              <tr>
+                <th scope="row">Lead phone and keyboard checks in A/B</th>
+                <td>Seaf</td>
+                <td>Varnit</td>
+              </tr>
+              <tr>
+                <th scope="row">Lead invalid-entry and reload checks in A/B</th>
+                <td>Varnit</td>
+                <td>Seaf</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <section id="peer-review">
+        <h2>Peer review and decision record</h2>
+        <p>
+          <a href="research.html#review">The shared Research record</a>
+          attributes a general no-change recommendation to Varnit as reported by
+          Seaf.
+          <a href="https://github.com/seafelsayed/is117-brand-studio/issues/6"
+            >Research issue #6</a
+          >
+          was open with no comments when checked. The Plan carries forward the
+          student audience, the optional styling and the factual boundaries.
+          There was no specific Research edit to implement. Plan-specific
+          feedback is pending.
+        </p>
+        <p>
+          <strong>Review request:</strong> Read the customer task without
+          coaching. Explain who it serves, what they save, and what they see
+          after reloading. Pick one story that would expose a real problem and
+          explain why. Record your explanation and one concrete suggestion in a
+          <a
+            href="https://github.com/seafelsayed/is117-brand-studio/issues/new?title=Group%20Business%20Plan%20peer%20review"
+            >Plan feedback issue</a
+          >. The request is published here. Delivery to a named classmate, the
+          explanation-back, and team confirmation are pending. If waiting on a
+          reviewer, contact Professor Williams.
+        </p>
+        <p>
+          For incoming feedback, record the team's decision and reason, link the
+          issue number in any change commit or pull request, run the relevant
+          check and ask the reviewer to retry before closing the issue.
+        </p>
+        <p>
+          Codex drafted the Plan from the shared Research, kept the supported
+          product claims, narrowed the scope to a local outfit plan, and checked
+          the account association and storage reference. Team review of the
+          proposed approach, stories and roles should happen before
+          implementation. No planner code or classmate test result is claimed.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
