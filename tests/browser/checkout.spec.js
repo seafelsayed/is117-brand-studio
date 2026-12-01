@@ -19,7 +19,7 @@ for (const layout of ["a", "b"]) {
       exact: true,
     });
     const open = page.getByRole("button", { name: "Review demo order" });
-    const place = page.getByRole("button", { name: "Place demo order" });
+    const place = page.locator("#place-order");
     const summary = page.locator("#review-summary");
     const quantity = page.getByRole("spinbutton", { name: /quantity/i });
     const email = page.getByRole("textbox", { name: "Fake demo email" });
