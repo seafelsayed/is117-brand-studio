@@ -279,4 +279,4 @@ AI assistance: Codex inspected the existing SPEC, storefront/server boundary and
 
 ## Plan — Group Business
 
-[Published Group Business Plan](https://seafelsayed.github.io/is117-brand-studio/group-plan.html) continues the [shared research](https://seafelsayed.github.io/is117-brand-studio/research.html) and [research issue #6](https://github.com/seafelsayed/is117-brand-studio/issues/6). It compares a guided review against an inline summary for creating and reopening a demo outfit plan. The team’s approach and roles are proposed. The Plan walkthrough and checks are pending.
+[Published Group Business Plan](https://seafelsayed.github.io/is117-brand-studio/group-plan.html) continues the [shared research](https://seafelsayed.github.io/is117-brand-studio/research.html) and [research issue #6](https://github.com/seafelsayed/is117-brand-studio/issues/6). It compares a guided review against an inline summary for creating and reopening a demo outfit plan. The approach is proposed. Seaf confirmed that both teammates agreed to the roles. The Plan walkthrough and checks are pending.
