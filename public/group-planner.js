@@ -151,6 +151,7 @@ if (compact) {
   find("other-layout").textContent = "Try Layout A";
   find("other-layout").href = "?layout=a";
   find("review-plan").hidden = true;
+  find("jump-to-save").hidden = false;
   find("edit-plan").hidden = true;
 }
 showSelection();
@@ -176,6 +177,11 @@ find("review-plan").addEventListener("click", () => {
   renderSummary();
   selectionPanel.hidden = true;
   summaryPanel.hidden = false;
+  find("summary-title").focus();
+});
+find("jump-to-save").addEventListener("click", () => {
+  if (!validate()) return;
+  renderSummary();
   find("summary-title").focus();
 });
 find("edit-plan").addEventListener("click", () => {

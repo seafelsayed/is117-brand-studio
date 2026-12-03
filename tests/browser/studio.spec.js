@@ -65,6 +65,7 @@ for (const route of [
   "/research.html",
   "/group-plan.html",
   "/group-build.html",
+  "/group-improve.html",
   "/group-planner.html",
   "/plan.html",
   "/improve.html",

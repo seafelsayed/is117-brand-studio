@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Common Canvas group business improvement, review and test evidence."
+    />
+    <title>Group Business Improve — Common Canvas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="research.css" />
+    <script src="build-results.js" defer></script>
+  </head>
+  <body data-result-prefix="group-build">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="Common Canvas storefront home"
+        ><img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="Common Canvas logo"
+          width="190"
+          height="44"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="plan.html">T-shirt Plan</a>
+        <a class="nav-link" href="index.html">Shop</a
+        ><a class="nav-link" href="styleguide.html">Style guide</a
+        ><a class="nav-link" href="research.html">Research</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap research-record">
+      <p class="eyebrow">IS117-007 / GROUP-IMPROVE-001</p>
+      <h1>Group Business Improve</h1>
+      <p>
+        Common Canvas · Review 4 · Due December 8, 2026 at 8:30 a.m. Eastern
+      </p>
+      <p>
+        <a href="group-planner.html?layout=a"
+          >Layout A · Selected launch version</a
+        >
+        ·
+        <a href="group-planner.html?layout=b"
+          >Layout B · Updated one-page version</a
+        >
+        · <a href="group-build.html">Shared Build record</a> ·
+        <a href="https://github.com/seafelsayed/is117-brand-studio"
+          >Repository</a
+        >
+      </p>
+
+      <section id="feedback">
+        <h2>Outside-team feedback and decision</h2>
+        <p>
+          Seaf reported that an outside-team student chose a white tee, size M,
+          quantity two, and “Keep it easy” in both layouts. The tester saved and
+          reopened each plan after a refresh with the original reference and
+          $56.00 estimate. They hesitated while looking for the Save button in B
+          and preferred A’s separate review step. Their name was not supplied.
+          <a href="https://github.com/seafelsayed/is117-brand-studio/issues/12"
+            >Save-button feedback and retry issue #12</a
+          >.
+        </p>
+        <p>
+          Layout A remains the team's launch choice. To address the specific
+          problem in B, the implementation adds a
+          <strong>Review and save</strong> shortcut beside the selection
+          heading. It checks required inputs and moves keyboard focus to the
+          existing summary. Tab then reaches Save outfit plan. The user still
+          chooses when to save. The styling previews, estimate, and local
+          storage are shared between layouts.
+        </p>
+      </section>
+
+      <section id="verification">
+        <h2>Technical verification</h2>
+        <p>
+          The release browser checks use the keyboard to activate the shortcut
+          in B at 375px and 1280px. They confirm focus moves to the summary, Tab
+          reaches Save, and the shortcut creates no saved entry. Both full flows
+          continue to check invalid inputs, the estimate, styling options, and
+          recovery of the same reference and total after reload.
+          <a
+            href="https://github.com/seafelsayed/is117-brand-studio/actions/workflows/check-and-publish.yml"
+            >Check and publish runs</a
+          >.
+        </p>
+        <ul>
+          <li>
+            <strong>A:</strong>
+            <span id="result-a">See the workflow for the browser result.</span>
+          </li>
+          <li>
+            <strong>B:</strong>
+            <span id="result-b">See the workflow for the browser result.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="retry">
+        <h2>Same-reviewer retry request</h2>
+        <p>
+          Please repeat the same task in A and B without coaching. Select size
+          M, quantity two and “Keep it easy.” Save, refresh, and find the same
+          reference and $56.00 in Saved plans. Report how you reached Save and
+          whether you still hesitated in B. The request is posted in
+          <a href="https://github.com/seafelsayed/is117-brand-studio/issues/12"
+            >issue #12</a
+          >. The human retry result is pending, and the issue remains open. If
+          the reviewer is unavailable, the assignment asks the team to contact
+          Professor Williams.
+        </p>
+      </section>
+
+      <section id="team">
+        <h2>Team contributions and cross-checks</h2>
+        <ul>
+          <li>
+            <a href="https://github.com/seafelsayed"
+              >Seaf Elsayed · @seafelsayed</a
+            >
+            owned the Layout A assignment, chose the design direction and
+            coordinated the group. In Build he reported cross-checking B by
+            changing quantity from two to one, observing the estimate change
+            from $56.00 to $28.00, and checking save and reload.
+          </li>
+          <li>
+            <a href="https://github.com/vvm3-IT">Varnit Monga · @vvm3-IT</a>
+            owned the Layout B assignment, suggested the visual previews and
+            reviewed them. Seaf reported that Varnit cross-checked A by
+            attempting to continue without a size and checking the error and
+            recovery path.
+            <a
+              href="https://github.com/seafelsayed/is117-brand-studio/issues/11"
+              >Varnit’s styling feedback record</a
+            >.
+          </li>
+        </ul>
+        <p>
+          Codex implemented the shared planner, generated the preview artwork,
+          and implemented and tested the Improve shortcut. The cross-checks
+          above were reported from Build. Teammate follow-up on the shortcut is
+          still pending.
+        </p>
+      </section>
+
+      <section id="setup">
+        <h2>Setup and remaining work</h2>
+        <p>
+          Clone the repository and run <code>npm ci</code> and
+          <code>npm run dev</code>. Open
+          <code>/group-planner.html?layout=a</code> or
+          <code>/group-planner.html?layout=b</code>. Run
+          <code>npm run setup:browser</code> and <code>npm run check</code> to
+          reproduce the release checks. The site saves fictional outfit plans in
+          the current browser. No purchase, booking, or personal information is
+          involved.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

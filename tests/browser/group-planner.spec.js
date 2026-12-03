@@ -61,6 +61,21 @@ for (const layout of ["a", "b"]) {
       }
     };
     await open();
+    const shortcut = page.getByRole("button", { name: "Review and save" });
+    if (layout === "b") {
+      for (const width of [375, 1280]) {
+        await page.setViewportSize({ width, height: 812 });
+        await expect(shortcut).toBeVisible();
+        await shortcut.press("Enter");
+        await expect(page.locator("#summary-title")).toBeFocused();
+        await expect(page.locator("#saved-list li")).toHaveCount(0);
+        await page.keyboard.press("Tab");
+        await expect(save).toBeFocused();
+      }
+      await page.setViewportSize({ width: 375, height: 812 });
+    } else {
+      await expect(shortcut).toHaveCount(0);
+    }
     await expect(page.locator("#summary-total")).toHaveText("$56.00");
     if (layout === "a")
       await page.getByRole("button", { name: "Edit choices" }).press("Enter");

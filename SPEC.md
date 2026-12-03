@@ -284,3 +284,7 @@ AI assistance: Codex inspected the existing SPEC, storefront/server boundary and
 ## Build A/B — Group Business
 
 [Shared Group Build A/B record](https://seafelsayed.github.io/is117-brand-studio/group-build.html) links the guided and one-page outfit planners, setup, and automated save-and-reload results. The visual previews implement Plan feedback [#11](https://github.com/seafelsayed/is117-brand-studio/issues/11). Layout A is the team’s launch choice. The Build record includes the reported outside-team walkthrough, teammate cross-checks and Varnit’s reported follow-up on issue #11.
+
+## Improve — Group Business
+
+[Shared Improve record](https://seafelsayed.github.io/is117-brand-studio/group-improve.html) keeps Layout A as the launch choice and follows up on the reported Save-button hesitation in Layout B. [Issue #12](https://github.com/seafelsayed/is117-brand-studio/issues/12) tracks the shortcut, verification and outside-team retry.
