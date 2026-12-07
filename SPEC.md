@@ -288,3 +288,5 @@ AI assistance: Codex inspected the existing SPEC, storefront/server boundary and
 ## Improve — Group Business
 
 [Shared Improve record](https://seafelsayed.github.io/is117-brand-studio/group-improve.html) keeps Layout A as the launch choice and follows up on the reported Save-button hesitation in Layout B. [Issue #12](https://github.com/seafelsayed/is117-brand-studio/issues/12) tracks the shortcut, verification and outside-team retry.
+
+Seaf reported that the same outside-team reviewer found Save more easily in Layout B on retry and recovered the original reference and $56.00 total after refresh.
