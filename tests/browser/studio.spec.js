@@ -69,6 +69,7 @@ for (const route of [
   "/group-planner.html",
   "/plan.html",
   "/improve.html",
+  "/tshirt-final.html",
 ]) {
   test(`page integrity and automated accessibility: ${route}`, async ({
     page,
